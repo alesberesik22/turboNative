@@ -1,16 +1,37 @@
 {
   "private": true,
+  "name": "with-vite",
+  "packageManager": "pnpm@8.15.6",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "expo": {
+    "autolinking": {
+      "ios": {
+        "modules": ["ExpoNativeCalls", "ExpoMyModule"]
+      },
+      "android": {
+        "modules": ["expo.modules.nativecalls.ExpoNativeCallsModule", "expo.modules.myModule.ExpoMyModuleModule"]
+      }
+    }
+  },
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "generate": "plop"
   },
   "devDependencies": {
     "eslint": "^8.57.0",
+    "plop": "^4.0.4",
     "prettier": "^3.2.5",
     "turbo": "^2.6.1"
   },
-  "packageManager": "pnpm@8.15.6",
-  "name": "with-vite"
+  "dependencies": {
+    "expo": "^54.0.23",
+    "expo-modules-core": "^3.0.25"
+  }
 }

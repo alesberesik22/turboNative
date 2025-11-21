@@ -1,0 +1,21 @@
+import React from "react";
+
+type ExampleProps = {
+  /**
+   * Example prop - replace with your actual props
+   */
+  title?: string;
+}
+
+/**
+ * Example component - replace with your actual component
+ */
+const Example:FC<ExampleProps> = ({ title = "Example" }) => {
+  return (
+    <div>
+      <h1>{title}</h1>
+    </div>
+  );
+}
+
+export default Example;

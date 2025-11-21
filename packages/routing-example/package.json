@@ -1,0 +1,29 @@
+{
+  "name": "@repo/routing-example",
+  "version": "0.0.0",
+  "description": "Routing example component using Expo Router",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint \"**/*.{ts,tsx}\""
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-native": "0.81.5",
+    "expo-router": "~4.0.0"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "~19.1.0",
+    "eslint": "^8.57.0",
+    "typescript": "5.5.4"
+  },
+  "peerDependencies": {
+    "react": "^19.1.0",
+    "react-native": "0.81.5",
+    "expo-router": "~4.0.0"
+  }
+}
+

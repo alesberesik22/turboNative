@@ -1,0 +1,128 @@
+import { Example } from '@repo/login';
+import { useExample } from '@repo/test-custom-hooks';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaView, StyleSheet, Text, ScrollView, View, TouchableOpacity } from 'react-native';
+import { useState } from 'react';
+import {
+  RoutingExample,
+  BackgroundProcessExample,
+  PermissionsExample,
+  CoreComponentsExample,
+  PlatformSpecificExample,
+  ReactNativePaperExample,
+} from './components';
+
+type ExampleType = 
+  | 'routing'
+  | 'background'
+  | 'permissions'
+  | 'core'
+  | 'platform'
+  | 'paper'
+  | null;
+
+export default function App() {
+  useExample();
+  const [selectedExample, setSelectedExample] = useState<ExampleType>(null);
+
+  const examples = [
+    { id: 'routing' as ExampleType, name: 'Routing Example', component: RoutingExample },
+    { id: 'background' as ExampleType, name: 'Background Process', component: BackgroundProcessExample },
+    { id: 'permissions' as ExampleType, name: 'Permissions', component: PermissionsExample },
+    { id: 'core' as ExampleType, name: 'Core Components', component: CoreComponentsExample },
+    { id: 'platform' as ExampleType, name: 'Platform Specific', component: PlatformSpecificExample },
+    { id: 'paper' as ExampleType, name: 'React Native Paper', component: ReactNativePaperExample },
+  ];
+
+  const SelectedComponent = selectedExample 
+    ? examples.find(e => e.id === selectedExample)?.component 
+    : null;
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar animated backgroundColor='red' />
+      
+      {!selectedExample ? (
+        <ScrollView style={styles.menuContainer}>
+          <Text style={styles.title}>Example Components</Text>
+          <Text style={styles.subtitle}>Select an example to view:</Text>
+          
+          {examples.map((example) => (
+            <TouchableOpacity
+              key={example.id}
+              style={styles.menuButton}
+              onPress={() => setSelectedExample(example.id)}
+            >
+              <Text style={styles.menuButtonText}>{example.name}</Text>
+            </TouchableOpacity>
+          ))}
+          
+          <View style={styles.separator} />
+          <Example title='Test 123'/>
+        </ScrollView>
+      ) : (
+        <View style={styles.exampleContainer}>
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={() => setSelectedExample(null)}
+          >
+            <Text style={styles.backButtonText}>← Back to Menu</Text>
+          </TouchableOpacity>
+          {SelectedComponent && <SelectedComponent />}
+        </View>
+      )}
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  menuContainer: {
+    flex: 1,
+    padding: 16,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginBottom: 8,
+    color: '#333',
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#666',
+    marginBottom: 20,
+  },
+  menuButton: {
+    backgroundColor: '#007AFF',
+    padding: 16,
+    borderRadius: 8,
+    marginBottom: 12,
+    alignItems: 'center',
+  },
+  menuButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  separator: {
+    height: 1,
+    backgroundColor: '#ddd',
+    marginVertical: 20,
+  },
+  exampleContainer: {
+    flex: 1,
+  },
+  backButton: {
+    backgroundColor: '#666',
+    padding: 12,
+    alignItems: 'center',
+  },
+  backButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+});

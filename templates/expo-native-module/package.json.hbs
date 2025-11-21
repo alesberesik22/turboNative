@@ -1,0 +1,35 @@
+{
+  "name": "@repo/{{name}}",
+  "version": "0.0.0",
+  "description": "{{description}}",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "expo-module build",
+    "clean": "expo-module clean",
+    "lint": "eslint \"**/*.{ts,tsx}\"",
+    "test": "expo-module test",
+    "expo-module": "expo-module"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "native-module"
+  ],
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "~19.1.0",
+    "expo-module-scripts": "^3.5.0",
+    "expo-modules-core": "^3.0.25",
+    "typescript": "5.5.4"
+  },
+  "peerDependencies": {
+    "expo": "*",
+    "react": "*",
+    "react-native": "*"
+  }
+}
+

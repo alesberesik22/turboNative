@@ -1,0 +1,69 @@
+{
+  "name": "native",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "dev": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "eject": "expo eject"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.3",
+    "@repo/api-integration-example": "workspace:*",
+    "@repo/background-process-example": "workspace:*",
+    "@repo/biometrics-example": "workspace:*",
+    "@repo/camera-example": "workspace:*",
+    "@repo/core-components-example": "workspace:*",
+    "@repo/image-picker-example": "workspace:*",
+    "@repo/kanban-board": "workspace:*",
+    "@repo/maps-example": "workspace:*",
+    "@repo/platform-specific-example": "workspace:*",
+    "@repo/react-native-paper-example": "workspace:*",
+    "@repo/routing-example": "workspace:*",
+    "@repo/theme-manager": "workspace:*",
+    "expo": "~54.0.23",
+    "@react-native-async-storage/async-storage": "1.23.1",
+    "expo-av": "~15.0.1",
+    "expo-background-task": "~1.0.9",
+    "expo-camera": "~16.0.2",
+    "expo-image-picker": "~16.0.2",
+    "expo-local-authentication": "~15.0.2",
+    "expo-location": "~18.0.4",
+    "expo-task-manager": "~12.0.2",
+    "react-native-maps": "1.18.0",
+    "expo-constants": "~18.0.10",
+    "expo-linking": "~8.0.8",
+    "expo-router": "~6.0.14",
+    "expo-status-bar": "~3.0.8",
+    "expo-system-ui": "~6.0.8",
+    "expo-updates": "~0.28.15",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-gesture-handler": "~2.20.2",
+    "react-native-paper": "^5.12.3",
+    "react-native-safe-area-context": "5.6.2",
+    "react-native-screens": "~4.16.0",
+    "react-native-web": "~0.21.2",
+    "@repo/expo-native-calls": "workspace:*"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.23.7",
+    "@expo/webpack-config": "19.0.1",
+    "@types/react": "~19.1.17",
+    "metro": "0.83.3",
+    "metro-config": "0.80.8",
+    "metro-runtime": "0.80.8",
+    "typescript": "5.9.3"
+  },
+  "expo": {
+    "doctor": {
+      "reactNativeDirectoryCheck": {
+        "listUnknownPackages": false
+      }
+    }
+  }
+}

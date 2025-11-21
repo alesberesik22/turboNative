@@ -1,0 +1,25 @@
+{
+  "name": "@repo/test-custom-hooks",
+  "version": "0.0.1",
+  "description": "",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint \"**/*.{ts,tsx}\""
+  },
+  "dependencies": {
+    "react": "^19.1.0"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "~19.1.0",
+    "eslint": "^8.57.0",
+    "typescript": "5.5.4"
+  },
+  "peerDependencies": {
+    "react": "^19.1.0"
+  }
+}
+

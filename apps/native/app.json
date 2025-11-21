@@ -1,0 +1,71 @@
+{
+  "expo": {
+    "name": "native",
+    "slug": "native",
+    "version": "1.0.0",
+    "scheme": "com.turbo.example",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.turbo.example",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app uses location to demonstrate background location tracking.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app uses location to track your position in the background for demonstration purposes.",
+        "NSLocationAlwaysUsageDescription": "This app uses location to track your position in the background for demonstration purposes.",
+        "NSCameraUsageDescription": "This app needs access to your camera to take photos and record videos.",
+        "NSMicrophoneUsageDescription": "This app needs access to your microphone to record videos.",
+        "NSFaceIDUsageDescription": "This app uses Face ID for secure authentication.",
+        "UIBackgroundModes": ["location", "processing"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "package": "com.turbo.example"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location for background tracking demonstration.",
+          "locationAlwaysPermission": "Allow $(PRODUCT_NAME) to use your location in the background for demonstration purposes.",
+          "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location for demonstration purposes."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to take photos and record videos.",
+          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone to record videos."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID for secure authentication."
+        }
+      ]
+    ]
+  }
+}

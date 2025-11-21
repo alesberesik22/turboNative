@@ -1,0 +1,10 @@
+{
+  "platforms": ["ios", "android", "web"],
+  "ios": {
+    "modules": ["ExpoMyModuleModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.myModule.ExpoMyModuleModule"]
+  }
+}
+
